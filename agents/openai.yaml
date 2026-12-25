@@ -1,0 +1,4 @@
+interface:
+  display_name: "通用音 MAD"
+  short_description: "从歌名、音频或 MV 逐字定谱，制作单人或多人改词翻唱和滚动字幕"
+  default_prompt: "使用 $yinmad 按原唱的节奏和转音制作改词翻唱，先确认缺少的声音和画面选项。"
