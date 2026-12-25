@@ -1,0 +1,72 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 9.6,
+  "title_text": "示例舞台 MV",
+  "title_subtitle": "mv_studio 程序化分镜演示 · 自备音频后替换",
+  "lyric_style": {"size_main": 50, "size_small": 30, "y0": 540, "glow": true, "prev_next": true},
+  "lyrics": [
+    {"display": "月光落在山脊上", "spans": [[2.05, 2.35], [2.35, 2.75], [2.75, 3.15], [3.15, 3.55], [3.55, 3.90], [3.90, 4.25], [4.25, 4.60]]},
+    {"display": "第二句歌词在这里", "spans": [[4.80, 5.10], [5.10, 5.45], [5.45, 5.85], [5.85, 6.20], [6.20, 6.55], [6.55, 6.90], [6.90, 7.25], [7.25, 7.70]]},
+    {"display": "尾声渐暗", "spans": [[8.05, 8.35], [8.35, 8.65], [8.65, 8.95], [8.95, 9.30]]}
+  ],
+  "scenes": [
+    {"start": 0.0, "end": 1.9, "kind": "title", "palette": "cold", "moon": [960, 165, 1.02],
+     "title_text": "示例舞台 MV", "subtitle_text": "mv_studio 程序化分镜演示 · 自备音频后替换",
+     "title_hold_until": 1.6, "title_fade_in": 0.4, "title_fade_out": 0.35,
+     "props": [
+       {"name": "medal", "x": 500, "y": 560, "size": 160, "glow": "cyan", "glow_alpha": 0.24, "motion": "bob", "amp": 7},
+       {"name": "crown", "x": 780, "y": 555, "size": 160, "glow": "gold", "glow_alpha": 0.28, "motion": "bob", "amp": 8, "phase": 1.2}
+     ],
+     "fx": [{"type": "snow", "n": 42, "alpha": 0.5}]},
+    {"start": 1.9, "end": 4.65, "kind": "night", "palette": "silver", "moon": [940, 150, 0.92],
+     "props": [
+       {"name": "medal", "x": 790, "y": 330, "size": 190, "glow": "cyan", "glow_alpha": 0.45, "motion": "rise", "rise": 44, "ramp": 1.1, "amp": 6, "phase": 1.0},
+       {"name": "wolf", "x": 300, "y": 590, "size": 140, "glow": "red", "glow_alpha": 0.22, "flipx": false,
+        "motion": "dash", "ramp": 2.2, "period": 2.4, "x_from": 1400, "x_to": -200, "x_phase": 0.0},
+       {"name": "wolf", "x": 300, "y": 590, "size": 140, "glow": "red", "glow_alpha": 0.22,
+        "motion": "dash", "ramp": 2.2, "period": 2.4, "x_from": 1400, "x_to": -200, "x_phase": 0.4}
+     ],
+     "fx": [
+       {"type": "rings", "cx": 790, "cy": 330, "color": [200, 228, 255], "n": 2, "r0": 70, "speed": 110, "period": 1.3, "alpha": 0.3},
+       {"type": "sparkles", "n": 16, "color": [210, 230, 255]},
+       {"type": "snow", "n": 55, "alpha": 0.65}
+     ]},
+    {"start": 4.65, "end": 7.85, "kind": "stage", "palette": "neon",
+     "spots": [
+       {"x_top": 400, "y_top": -10, "x_bot": 400, "y_bot": 640, "w_bot": 460, "color": [235, 230, 255], "alpha": 0.20},
+       {"x_top": 880, "y_top": -10, "x_bot": 880, "y_bot": 640, "w_bot": 460, "color": [255, 214, 160], "alpha": 0.18}
+     ],
+     "props": [
+       {"name": "mic", "x": 640, "y": 430, "size": 280, "glow": "gold", "glow_alpha": 0.24, "motion": "bob", "amp": 6},
+       {"name": "megaphone", "x": 300, "y": 440, "size": 190, "glow": "red", "glow_alpha": 0.30, "motion": "sway", "amp": 18, "freq": 0.5},
+       {"name": "megaphone_gold", "x": 980, "y": 440, "size": 190, "glow": "gold", "glow_alpha": 0.30, "motion": "sway", "amp": 18, "freq": 0.5, "phase": 2.2}
+     ],
+     "fx": [
+       {"type": "rays", "cx": 640, "cy": 330, "color": [255, 206, 130], "n": 16, "alpha": 0.15, "speed": 0.3},
+       {"type": "sparkles", "n": 20, "color": [255, 226, 150]},
+       {"type": "embers", "n": 28, "color": [255, 180, 90], "alpha": 0.6}
+     ]},
+    {"start": 7.85, "end": 9.6, "kind": "curtain",
+     "props": [
+       {"name": "ingot", "x": 520, "y": 470, "size": 150, "glow": "gold", "glow_alpha": 0.40, "motion": "rise", "rise": 36, "ramp": 0.9, "amp": 5},
+       {"name": "coin", "x": 720, "y": 460, "size": 150, "glow": "gold", "glow_alpha": 0.40, "motion": "rise", "rise": 36, "ramp": 0.9, "amp": 6, "phase": 1.4},
+       {"name": "crown", "x": 640, "y": 300, "size": 200, "glow": "gold", "glow_alpha": 0.36, "motion": "pulse", "freq": 1.1}
+     ],
+     "fx": [
+       {"type": "sparkles", "n": 22, "color": [255, 226, 150]},
+       {"type": "embers", "n": 26, "color": [255, 170, 80], "alpha": 0.55},
+       {"type": "glow", "name": "gold", "cx": 640, "cy": 360, "scale": 3.2, "alpha": 0.28, "pulse": true, "pulse_freq": 2.0}
+     ]}
+  ],
+  "fx": {
+    "vignette": 0.42,
+    "scanlines": 0.07,
+    "grain": 0.012,
+    "cut_static": 0.10,
+    "shakes": [[4.65, 0.40, 5.0]],
+    "flashes": [[1.90, 0.22], [4.65, 0.30], [7.85, 0.18]],
+    "fade_out": {"start": 8.95, "dur": 0.65}
+  }
+}
