@@ -15,7 +15,8 @@
 - **WORLD 锁音高 + 原唱 F0 跟随**：`pitch_lock_tune.py` 必须配 `--pitch-ref` 跟随真实原唱的转音、滑音与停顿；`--tune-preset crisp / natural` 一键打开整字线性映射、字头咬字激励、全句连续 F0 彩带、谐波饱和压缩与分频去气声，告别「元音核心拉长十倍」的嗫嚅感。
 - **自然连唱**：同声部优先整句 TTS 连读（禁逗号分字），用 `clone_voice.py --duration-factor` 控制语速，清洗不做 `loudnorm`（避免把底噪抬起来）。
 - **人声当乐器**：`vocal_instrument.py` 支持 `lead / stab / pluck / arp / chord / bass` 多轨编配，从人声采样直接拟合伴奏声部；标准 MIDI 或 `--music` 自动提旋律均可驱动。
-- **画面与验收**：`lyrics_mv.py` 覆盖原字幕做上下两行错时滚动 + 逐字高亮；`check_melody.py`、`check_sync.py` 与三份离线单测负责把「听起来差不多」变成可核对的证据。
+- **画面与验收**：`lyrics_mv.py` 覆盖原字幕做上下两行错时滚动 + 逐字高亮；`check_melody.py`、`check_sync.py` 与四份离线单测负责把「听起来差不多」变成可核对的证据。
+- **coding-video 引擎集成**：整片画面（分镜、动效、风格引擎、素材生成、编码交付）不在本仓库硬写——通过 `scripts/coding_video.py` 诊断并路由到 `D:\program\videomake` 的 coding-video 集合：`video-studio` 九阶段总控（含 Flow D 鬼畜）+ Remotion / OpenFilm / lemo-opuscar（99 风格）/ huashu-art-motion / video-shotcraft（124 镜头卡 + 卡点）/ cinematic / Manim / motion-prompt（264 具名效果）/ anatomy / ComfyUI。本技能只保留音MAD 声音、调音、梗词与字幕时间轴（详见 [references/coding-video-engines.md](references/coding-video-engines.md)）。
 
 ---
 
@@ -40,13 +41,18 @@ python scripts/pitch_lock_tune.py \
 python scripts/vocal_instrument.py --list-presets
 python scripts/vocal_instrument.py --preset <preset> --mode lead --music music.wav --out-dir out
 
-# 4) 离线单测与验收
+# 4) coding-video 引擎诊断与路由（整片画面走 D:/program/videomake 集合）
+python scripts/coding_video.py doctor
+python scripts/coding_video.py recommend "做一支鬼畜卡点 MV，素材循环 + 逐字歌词"
+# → 再按 video-studio 九阶段 / Flow D 与 references/coding-video-engines.md 执行
+
+# 5) 离线单测与验收
 python -m unittest discover -s scripts -p "test_*.py"
 python scripts/check_melody.py   # 调后干声 vs 真实原唱人声
 python scripts/check_sync.py      # 交付音轨分窗同步
 ```
 
-`SKILL.md` 是给 AI agent 的完整工作流说明；`references/` 收录制作命令、三条时间轴、扒谱锁音高、节奏与交付、画面规范等细节。
+`SKILL.md` 是给 AI agent 的完整工作流说明；`references/` 收录制作命令、三条时间轴、扒谱锁音高、节奏与交付、画面规范、coding-video 引擎集成等细节。
 
 ---
 
@@ -61,6 +67,7 @@ scripts/
   pitch_lock_tune.py          # WORLD 锁音高与 --tune-preset crisp/natural
   singing.py / legato.py      # 共享调音内核（与 OTTO-YinMad 字节一致）
   vocal_instrument.py         # 人声采样乐器化（lead/stab/pluck/arp/chord/bass）
+  coding_video.py             # videomake coding-video 集合桥接：doctor / engines / recommend / config
   extract_melody.py / score.py / perform.py / anchors.py
   clone_voice.py / clone_corpus.py / clone_voice_*_worker.py
   lyrics_mv.py / bighead_track.py / sources.py

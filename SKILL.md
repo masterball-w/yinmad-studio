@@ -24,8 +24,12 @@ description: 制作或返修通用音 MAD、鬼畜调音、人力 VOCALOID 和�
 2. **对齐。** 分离伴奏和人声。缺 LRC 时从原唱识别生成时间轴。有 LRC 也要核查实际字界和 MV 剧情造成的偏移。读 [三条时间轴](references/reference-and-syllable-alignment.md)，用 `anchors.py` 比对原唱与识别结果。漏识别先复核，不按全句均分或拆最长字凑数。
 3. **定谱与分工。** 用 `score.py` 解析用户歌词，在已核实的原字窗口内局部拆分或合并。多音不等于多字。检查改动的重音、转音和换气。差距过大或会破坏节拍时指出原句、新句和具体位置，请用户调整。尊重原文。解析每条括号指令，落实到音符、音源、局部效果或画面事件，并记录执行结果。
 4. **选音与调音。** 用 `perform.py` 按人物独立选择原字原声、同音原声，再以同人物模型补唱。指定原声处禁用合成替代。多音字核对读音。缺字不得跳过或换人。按 [调音说明](references/melody-transcription-and-pitch-lock.md) 使用真实人声参考和共用 WORLD 调音器。保留每位演唱者的干声与音源清单。
-5. **混音与画面。** 只混入用户指定声部与干净伴奏，不把原唱叠回。移调同时处理伴奏。按用户要求添加局部音效、贴图，最后用 `lyrics_mv.py` 覆盖原字幕。复查换行、字尾、转场、原歌词残留、画面遮挡及音画时差。
+5. **混音与画面。** 只混入用户指定声部与干净伴奏，不把原唱叠回。移调同时处理伴奏。按用户要求添加局部音效、贴图；已有 MV 可用 `lyrics_mv.py` 覆盖原字幕；需要整片 coding-video 级画面（分镜/动效/风格引擎/生成素材/包装）时，先跑 `python scripts/coding_video.py doctor`，按 [coding-video 引擎集成](references/coding-video-engines.md) 路由到 `D:\program\videomake` 的 video-studio 九阶段与各引擎（Remotion / OpenFilm / lemo-opuscar / huashu / video-shotcraft / cinematic / Manim / motion-prompt / ComfyUI 等），本技能只负责音MAD 声音与字幕时间轴。复查换行、字尾、转场、原歌词残留、画面遮挡及音画时差。
 6. **交付。** 用 `check_melody.py` 将调后干声与真实原唱对比。抽听快句、拖音、转音、补字与换人段，检查静音、峰值和全片解码。交付音频或 MV 与需要的分轨、逐字谱和问题清单。说明使用了哪些合成声音，不代为发布。
+
+## coding-video 引擎集成
+
+整片画面制作不在本仓库里重造：`D:\program\videomake` 是配套的 coding-video 集合（`skills/video-studio` 九阶段总控 + lemo-opuscar / huashu-art-motion / video-shotcraft / cinematic / Manim / OpenFilm / motion-prompt / anatomy / ComfyUI 等引擎与本地模型）。先跑 `python scripts/coding_video.py doctor` 看本机可用性与引擎路由，再读 [coding-video 引擎集成](references/coding-video-engines.md) 的路由矩阵与交接契约（音MAD 产物 = `mix/final_mix.wav` + 逐字时间轴 → video-studio Flow D / stage-6）。音MAD 的调音、人声与字幕时间轴仍用本技能脚本；**不要把引擎源码拷进本仓库**。
 
 ## 连唱听检
 
