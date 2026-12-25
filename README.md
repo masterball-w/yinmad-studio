@@ -15,8 +15,7 @@
 - **WORLD 锁音高 + 原唱 F0 跟随**：`pitch_lock_tune.py` 必须配 `--pitch-ref` 跟随真实原唱的转音、滑音与停顿；`--tune-preset crisp / natural` 一键打开整字线性映射、字头咬字激励、全句连续 F0 彩带、谐波饱和压缩与分频去气声，告别「元音核心拉长十倍」的嗫嚅感。
 - **自然连唱**：同声部优先整句 TTS 连读（禁逗号分字），用 `clone_voice.py --duration-factor` 控制语速，清洗不做 `loudnorm`（避免把底噪抬起来）。
 - **人声当乐器**：`vocal_instrument.py` 支持 `lead / stab / pluck / arp / chord / bass` 多轨编配，从人声采样直接拟合伴奏声部；标准 MIDI 或 `--music` 自动提旋律均可驱动。
-- **画面两条路**：已有 MV 用 `lyrics_mv.py` 覆盖原字幕做上下两行错时滚动 + 逐字高亮；没有现成 MV / 要整片从零做时用 **`mv_studio.py`**：一份 `plan.json` 声明时间轴、场景（月夜/舞台/红幕/CRT/标题卡）、26 种程序化矢量道具、角色 RGBA 头贴、原片切片卡片、逐字字幕与抖动/闪白/警灯/淡出，输出 720p/30fps 成片（支持自定义 Python 场景钩子与音频封装，见 [references/mv-studio.md](references/mv-studio.md)）。
-- **画面与验收**：`check_melody.py`、`check_sync.py`、`mv_studio.py` 自带静帧/封装 CLI 与四份离线单测负责把「听起来差不多、看着差不多」变成可核对的证据。
+- **画面与验收**：`lyrics_mv.py` 覆盖原字幕做上下两行错时滚动 + 逐字高亮；`check_melody.py`、`check_sync.py` 与三份离线单测负责把「听起来差不多」变成可核对的证据。
 
 ---
 
@@ -41,12 +40,7 @@ python scripts/pitch_lock_tune.py \
 python scripts/vocal_instrument.py --list-presets
 python scripts/vocal_instrument.py --preset <preset> --mode lead --music music.wav --out-dir out
 
-# 4) 从零程序化分镜 MV（无现成 MV 时）
-python scripts/mv_studio.py --list-assets
-python scripts/mv_studio.py --plan examples/mv_studio_demo_plan.json --stills 0.2,3.1,6.0 --outdir stills
-python scripts/mv_studio.py --plan work/plan.json --out work/final.mp4 --audio work/master.wav --audio-filter "apad,volume=-1.0dB"
-
-# 5) 离线单测与验收
+# 4) 离线单测与验收
 python -m unittest discover -s scripts -p "test_*.py"
 python scripts/check_melody.py   # 调后干声 vs 真实原唱人声
 python scripts/check_sync.py      # 交付音轨分窗同步
@@ -67,7 +61,6 @@ scripts/
   pitch_lock_tune.py          # WORLD 锁音高与 --tune-preset crisp/natural
   singing.py / legato.py      # 共享调音内核（与 OTTO-YinMad 字节一致）
   vocal_instrument.py         # 人声采样乐器化（lead/stab/pluck/arp/chord/bass）
-  mv_studio.py                # 程序化舞台 MV（plan.json -> mp4/stills，道具/头贴/切片卡/逐字歌词/全局特效）
   extract_melody.py / score.py / perform.py / anchors.py
   clone_voice.py / clone_corpus.py / clone_voice_*_worker.py
   lyrics_mv.py / bighead_track.py / sources.py
